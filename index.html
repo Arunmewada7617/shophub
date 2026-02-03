@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopHub — Modern E-Commerce</title>
+
+  <!-- Tailwind CDN for quick dev -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: small custom styles -->
+  <style>
+    html, body { height: 100%; }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: #f3f6fb; }
+    .product-card { transition: transform .25s ease, box-shadow .25s ease; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 14px 32px rgba(16,24,40,0.08); }
+    .toast { transition: opacity .2s ease, transform .2s ease; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow sticky top-0 z-40">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-blue-600 text-white rounded-lg p-2">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        </div>
+        <div>
+          <h1 id="store-name" class="text-2xl font-bold text-slate-800">ShopHub</h1>
+          <p class="text-xs text-slate-500 -mt-1">Modern demo store</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-6">
+        <button id="home-btn" class="text-slate-700 hover:opacity-80">Home</button>
+        <button id="products-btn" class="text-slate-700 hover:opacity-80">Products</button>
+        <button id="cart-btn" class="relative text-slate-700 hover:opacity-80">
+          <svg class="w-6 h-6 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4z"></path></svg>
+          <span id="cart-count" class="absolute -top-2 -right-3 w-5 h-5 text-xs flex items-center justify-center rounded-full bg-red-500 text-white">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 container mx-auto px-6 py-10">
+    <!-- HOME / HERO -->
+    <section id="home-section" class="mb-12">
+      <div class="rounded-xl bg-gradient-to-r from-sky-50 to-white p-8 flex flex-col lg:flex-row items-center gap-8">
+        <div class="flex-1">
+          <h2 id="hero-title" class="text-4xl lg:text-5xl font-extrabold text-slate-900">Welcome to Modern Shopping</h2>
+          <p id="hero-subtitle" class="mt-4 text-lg text-slate-600">Discover smart products, great deals — demo store for learning & testing.</p>
+          <div class="mt-6">
+            <button id="shop-now-btn" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:opacity-95">Shop Now</button>
+          </div>
+        </div>
+        <div class="w-full lg:w-1/3">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1d1a6df57f8a8e3b1f7f5b3e6fb5b9a3" alt="hero" class="rounded-xl shadow-lg w-full object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products-section" class="">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold text-slate-800">Our Products</h3>
+        <div class="text-sm text-slate-500">Showing demo products</div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- product cards injected by app.js -->
+      </div>
+    </section>
+
+    <!-- CART (hidden by default) -->
+    <section id="cart-section" class="hidden">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold text-slate-800">Shopping Cart</h3>
+        <button id="continue-shopping" class="text-slate-600 hover:underline">Continue shopping</button>
+      </div>
+
+      <div id="cart-items" class="space-y-4 mb-6">
+        <!-- cart items injected by app.js -->
+      </div>
+
+      <div class="max-w-md ml-auto p-6 rounded-xl bg-white shadow">
+        <div class="flex justify-between mb-3"><span class="text-lg">Subtotal</span><span id="subtotal" class="font-bold">₹0.00</span></div>
+        <div class="flex justify-between mb-6"><span class="text-lg">Shipping</span><span id="shipping" class="font-bold">₹50.00</span></div>
+        <div class="border-t pt-4 flex justify-between text-2xl mb-4"><span class="font-bold">Total</span><span id="total" class="font-bold">₹0.00</span></div>
+        <button id="checkout-btn" class="w-full py-3 bg-green-600 text-white rounded-lg font-bold">Proceed to Checkout</button>
+      </div>
+    </section>
+
+    <!-- CHECKOUT (hidden by default) -->
+    <section id="checkout-section" class="hidden mt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl shadow p-6">
+          <h4 class="text-xl font-bold mb-4">Shipping information</h4>
+          <form id="checkout-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Full name</label>
+              <input id="full-name" required class="w-full px-4 py-3 border rounded-lg" placeholder="John Doe" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Email</label>
+              <input id="email" type="email" required class="w-full px-4 py-3 border rounded-lg" placeholder="john@example.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Address</label>
+              <textarea id="address" rows="3" class="w-full px-4 py-3 border rounded-lg" placeholder="Street, City, State, ZIP"></textarea>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-6">
+          <h4 class="text-xl font-bold mb-4">Order summary</h4>
+          <div id="checkout-items" class="space-y-3 max-h-60 overflow-y-auto mb-4"></div>
+          <div class="border-t pt-4 space-y-2">
+            <div class="flex justify-between"><span>Subtotal</span><span id="checkout-subtotal" class="font-bold">₹0.00</span></div>
+            <div class="flex justify-between"><span>Shipping</span><span id="checkout-shipping" class="font-bold">₹50.00</span></div>
+            <div class="flex justify-between text-2xl border-t pt-3"><span class="font-bold">Total</span><span id="checkout-total" class="font-bold">₹0.00</span></div>
+            <button id="place-order-btn" class="w-full mt-6 py-3 bg-blue-600 text-white rounded-lg font-bold">Place Order (Demo)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-8 bg-white mt-8">
+    <div class="container mx-auto px-6 text-center text-slate-500">© 2025 ShopHub — Demo</div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed right-6 bottom-6 px-5 py-3 rounded-lg shadow-lg bg-slate-900 text-white hidden"></div>
+
+  <!-- App logic -->
+  <script src="./app.js"></script>
+</body>
+</html>
